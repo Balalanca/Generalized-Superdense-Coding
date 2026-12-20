@@ -50,6 +50,8 @@ Nine equiprobable messages have information content log₂ 9 ≈ 3.170 bits. The
 
 The [offline compilation study](results/simulated/depth_ranges.csv) reproduced the reported level-one depth ranges of 1–11, 1–13 and 1–15 layers using a fully connected reference basis. The original Fez configuration is unavailable. For trivial encodings, compilation can cancel the entangling operations entirely.
 
+[Qudiv](https://github.com/Balalanca/Qudiv) is a separate, early-stage C++ project that extends the shift, phase and Fourier operators studied here to mixed-dimensional registers.
+
 ## Historical IBM Quantum experiment
 
 The thesis reports three repetitions on `ibm_fez`, with 1,024 shots per message and optimization level 1.
