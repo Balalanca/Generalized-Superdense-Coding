@@ -1,0 +1,6 @@
+* text=auto eol=lf
+thesis/** -text
+*.png binary
+*.pdf binary
+*.zip binary
+*.npz binary

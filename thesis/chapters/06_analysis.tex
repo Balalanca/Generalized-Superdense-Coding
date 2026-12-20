@@ -1,0 +1,490 @@
+
+                                                                                                                                                      
+
+% 06_analysis.tex
+\chapter{Computational and Experimental Analysis}
+
+\section{Implementation Environment}
+
+The implementations of the superdense coding protocols discussed in the previous chapters were realized and tested using Python. The analysis focused on three cases: the standard two-qubit protocol, the generalized bipartite superdense coding with qudits, and the multipartite-qubit superdense coding using GHZ states.
+
+The work was developed in a Jupyter Notebook environment, using primarily the IBM Qiskit platform and NumPy as the main tools~\cite{qiskit2024}. Qiskit provided a way to construct the quantum circuits, apply the quantum gates, and simulate the evolution of the qubit system. In the case of higher-dimensional protocols, NumPy was used. In this case, operations and quantum states were represented directly through complex vectors and matrices. Additional libraries needed for visualization, such as Matplotlib and Pandas, were used.
+
+In the case of the standard superdense coding protocol, the implementation follows the one described in Chapter 3. By means of a Hadamard and CNOT gate, a Bell state is prepared. Then, the encoding operation took place for the sender's qubit. The decoding circuit is applied, and the resulting quantum state is examined to determine whether the original classical message can be recovered.
+
+For the generalized bipartite-qudit protocol, a numerical state-vector calculation approach is implemented. For a given dimension \(d\), the generalized shift and phase operators \(X\) and \(Z\) are constructed as \(d \times d\) matrices. These operators are then used to generate the complete set of \(d^2\) Heisenberg--Weyl encoding operators, \(U_{mn}=X^mZ^n\) (Eq.~\eqref{eq:qudit_encoding_operator}, with \(m,n\in\{0,\ldots,d-1\}\). The shared entangled state is represented as a vector in a \(d^2\)-dimensional Hilbert space. In this way, the protocol can be tested for different dimensions without requiring a physical qudit-based quantum computer.
+
+For the multipartite-qubit superdense coding, circuits are constructed using Qiskit, GHZ states involving multiple qubits are implemented. This includes the preparation of the entangled state, local encoding operations, and finally joint decoding. The output of the protocol is inspected in terms of the number of subsystems involved by varying the number of qubits.
+
+The computational analysis was divided into two main stages. Firstly, the ideal state-vector calculations were used to verify the correctness of the encoding-decoding mechanism. The protocols were tested without taking into consideration any noise or imperfections in the quantum operations.
+
+Secondly, experiments were performed on real quantum hardware, provided through IBM Quantum\footnote{https://quantum.cloud.ibm.com/}. The standard protocol and the multipartite protocols with three and four qubits were executed on the \texttt{ibm\_fez} backend. Prior to the execution, the circuits were transpiled to match the hardware's supported set of operations and connectivity. 1024 shots were used to measure each encoded message, and the experiments were repeated three times to check the consistency of the results.
+
+The ideal simulations provided a reference for the expected behavior of the protocols, and the hardware experiments allow for the practical limitations of our system to be observed. In the following sections are presented the verification results, resource requirements, circuit complexity, and experimental performance of the implemented protocols.
+
+\section{Verification of Protocol Correctness}
+
+The way that the correctness of the implemented protocols was tested is by checking the encoding and decoding of every single possible classical message. For every protocol, the resulting quantum states were calculated under ideal conditions, without gate errors, decoherence, or measurement noise.
+
+The two properties that were investigated were the ability to recover the original message after decoding, and the orthogonality of the encoded quantum states.
+
+\subsection*{Standard Superdense Coding}
+
+The standard protocol using two qubits was verified using Qiskit's state vector simulator. For each of the possible messages, a Bell state was prepared, the appropriate encoding sequence was applied, and then the decoding circuit (Figure~\ref{fig:standard_verification_circuit}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/standard_sdc_circuit}
+    \caption{Quantum circuit implementing the standard
+    superdense coding protocol for a selected classical
+    message, generated using IBM Qiskit.}
+    \label{fig:standard_verification_circuit}
+\end{figure}
+
+
+
+The final state was examined by calculating the probabilities
+over the computational basis. According to the Born rule,
+
+\begin{equation}
+\label{eq:verification-born-probability}
+P(k)=|\langle k|\psi_{\mathrm{final}}\rangle|^2,
+\end{equation}
+
+where \(|k\rangle\) is a computational-basis state
+belonging to the set
+\(\{|00\rangle,|01\rangle,|10\rangle,|11\rangle\}\),
+and \(|\psi_{\mathrm{final}}\rangle\) is the final
+two-qubit state obtained after applying the decoding
+circuit. The quantity \(P(k)\) represents the
+probability of measuring the corresponding basis state.
+
+
+As expected for this ideal simulation, all four messages were successfully recovered, as shown in Table~\ref{tab:standard_verification}.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of the standard superdense coding protocol.}
+\label{tab:standard_verification}
+\begin{tabular}{|c|c|c|}
+\hline
+Encoded message & Decoded message & Result \\
+\hline
+00 & 00 & PASS \\
+01 & 01 & PASS \\
+10 & 10 & PASS \\
+11 & 11 & PASS \\
+\hline
+\end{tabular}
+\end{table}
+
+This concludes that under ideal conditions the implemented circuit correctly represents the standard superdense coding circuit.
+
+\subsection*{Generalized Bipartite Superdense Coding}
+
+Qudits of dimensions of \(d=2,3,4,5,6\) were used for the verification of the generalized protocol.
+
+
+For every dimension, all \(d^2\) combinations of encoding
+parameters \(m,n\) were generated. Each classical message
+was encoded using the corresponding Heisenberg--Weyl
+operator \(U_{mn}=X^mZ^n\), with
+\(m,n\in\{0,\ldots,d-1\}\), producing one of the
+\(d^2\) generalized Bell states (Eq.~\eqref{eq:generalized_bell_states}). Finally, the decoding
+transformation was applied.
+
+The decoded states were examined by their computational basis probabilities, allowing the original pair \((m,n)\) to be recovered.
+
+The verification results are summarized in Table~\ref{tab:qudit_verification}.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of generalized superdense coding for different qudit dimensions.}
+\label{tab:qudit_verification}
+\begin{tabular}{|c|c|c|}
+\hline
+Dimension \(d\) & Messages tested & Result \\
+\hline
+2 & 4 & PASS \\
+3 & 9 & PASS \\
+4 & 16 & PASS \\
+5 & 25 & PASS \\
+6 & 36 & PASS \\
+\hline
+\end{tabular}
+\end{table}
+
+All messages were decoded correctly.
+
+In addition to checking the encoding-decoding component, the inner products between the generated encoded states were also verified. Given two generalized Bell states, orthonormality requires
+
+\begin{equation}
+\label{eq:qudit-verification-orthogonality}
+\langle \Phi_{mn}|\Phi_{m'n'}\rangle
+=
+\delta_{mm'}\delta_{nn'},
+\end{equation}
+
+where \(\delta\) is the Kronecker delta.
+
+The numerical overlap matrix was calculated as
+
+\begin{equation}
+\label{eq:qudit-overlap-matrix}
+G_{ij}=\langle\psi_i|\psi_j\rangle.
+\end{equation}
+
+For \(d=3\), the nine generated states resulted in a matrix equal to the identity matrix, given a floating-point precision.
+
+The squared magnitudes of these overlaps,
+
+\begin{equation}
+\label{eq:qudit-squared-overlap}
+S_{ij}=|\langle\psi_i|\psi_j\rangle|^2,
+\end{equation}
+
+were shown as a heatmap. Its diagonal elements are equal to one, while the off-diagonal elements are zero, up to numerical precision.
+
+This way, it is confirmed that the nine encoded states are mutually orthogonal. They can be perfectly distinguished under ideal conditions.
+
+The squared-overlap matrix for $d=3$ is illustrated
+in Figure~\ref{fig:qudit_overlap_d3}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figs/qudit_overlap_d3.png}
+    \caption{Squared-overlap matrix of the nine generalized
+    Bell states for $d=3$. The diagonal elements are equal
+    to one, while the off-diagonal elements vanish up to
+    numerical precision, confirming orthonormality.}
+    \label{fig:qudit_overlap_d3}
+\end{figure}
+
+The same result was obtained for the other tested
+dimensions, \(d=2,4,5,6\), where the corresponding
+squared-overlap matrices also showed diagonal elements
+equal to one and off-diagonal elements equal to zero,
+up to numerical precision. This confirms the
+orthonormality of the generated generalized Bell states
+across all tested dimensions.
+
+
+\FloatBarrier
+
+\subsection*{Multipartite Superdense Coding}
+
+The multipartite protocol with qubits was verified using GHZ states with \(N=3,4,5,6\) qubits.
+
+For each value of \(N\), all possible combinations of the shift and phase parameters \(m_1,\ldots,m_{N-1}\), respectively \(n\) were tested.
+
+
+The quantum circuit corresponding to the three-qubit
+multipartite protocol is illustrated in
+Figure~\ref{fig:multipartite_verification_circuit}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/3partite_qubit.png}
+    \caption{Schematic quantum circuit for three-qubit
+    multipartite superdense coding, showing GHZ-state
+    preparation, local encoding operations performed
+    by two senders, inverse GHZ decoding, and
+    computational-basis measurements. Circuit generated using IBM Qiskit.}
+    \label{fig:multipartite_verification_circuit}
+\end{figure}
+
+
+
+
+The encoding operations follow the asymmetric construction introduced in Chapter 5 (Eq.~\eqref{eq:multipartite_encoding_operator}):
+
+
+
+The asymmetry comes from the fact that the first sender's subsystem carries both shift and phase information. The remaining sender subsystems carry only shift information.
+
+After applying the inverse GHZ preparation circuit, the resulting computational basis state was used to reconstruct the original classical message.
+
+
+The verification results are presented in Table~\ref{tab:multipartite_verification}.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of multipartite superdense coding for different numbers of qubits.}
+\label{tab:multipartite_verification}
+\begin{tabular}{|c|c|c|}
+\hline
+Number of qubits \(N\) & Messages tested & Result \\
+\hline
+3 & 8 & PASS \\
+4 & 16 & PASS \\
+5 & 32 & PASS \\
+6 & 64 & PASS \\
+\hline
+\end{tabular}
+\end{table}
+
+All encoded messages were successfully recovered for every tested system size.
+
+Yet again, the orthogonality of the encoded multipartite states was verified.  For each tested value of \(N\), the overlap matrix was the same as the identity matrix within numerical precision.
+
+For example, in the case \(N=3\), the eight encoded states form an orthonormal basis of the three-qubit Hilbert space. The corresponding squared-overlap heatmap is made up of eight diagonal elements equal to one and zero non-diagonal elements.
+
+The corresponding squared-overlap matrix is shown in
+Figure~\ref{fig:multipartite_overlap_N3}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figs/multipartite_overlap_N3.png}
+    \caption{Squared-overlap matrix for the eight encoded
+    states of the three-qubit multipartite superdense
+    coding protocol. The diagonal elements are equal
+    to one, while the off-diagonal elements vanish
+    up to numerical precision.}
+    \label{fig:multipartite_overlap_N3}
+\end{figure}
+
+These results confirm that the implemented multipartite encoding operations generate mutually distinguishable states and that the decoding procedure correctly recovers the encoded information.
+
+Given these verifications, the tests were successful for the three protocols. This result established the correctness of the implemented procedures for the tested dimensions and system sizes. This also provides a reference to compare results obtained from real quantum hardware.
+
+
+
+\section{Information Capacity and Resource Scaling}
+
+Here we present and compare the information capacities of the investigated protocols and the quantum resources they require.
+
+For the generalized bipartite protocol, the \(d^2\) mutually orthogonal states correspond to a classical information capacity -in bits- of
+
+\begin{equation}
+\label{eq:analysis-qudit-capacity}
+C=\log_2(d^2)=2\log_2 d.
+\end{equation}
+
+The results for the tested dimensions are presented in Table~\ref{tab:qudit_scaling}.
+
+\begin{table}[htbp]
+\centering
+\caption{Information capacity scaling for generalized bipartite superdense coding.}
+\label{tab:qudit_scaling}
+\begin{tabular}{|c|c|c|}
+\hline
+Dimension \(d\) & Messages & Capacity (bits) \\
+\hline
+2 & 4 & 2.000 \\
+3 & 9 & 3.170 \\
+4 & 16 & 4.000 \\
+5 & 25 & 4.644 \\
+6 & 36 & 5.170 \\
+\hline
+\end{tabular}
+\end{table}
+
+Note that the number of distinguishable messages increases quadratically with dimension, while the information capacity increases logarithmically. For cases such as when \(d=3\), the non-integer capacity of approximately \(3.17\) bits represents an information-theoretic quantity, not a fractional number of binary digits transmitted in one execution.
+
+For multipartite superdense coding, the \(2^N\) distinguishable states allow a capacity of
+
+\begin{equation}
+\label{eq:analysis-multipartite-capacity}
+C=\log_2(2^N)=N
+\end{equation}
+
+bits, using \(N-1\) transmitted qubits. The results are summarized in Table~\ref{tab:multipartite_scaling}.
+
+\begin{table}[htbp]
+\centering
+\caption{Capacity and resource scaling for multipartite superdense coding.}
+\label{tab:multipartite_scaling}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Qubits \(N\) & Messages & Capacity (bits) & Transmitted qubits \\
+\hline
+2 & 4 & 2 & 1 \\
+3 & 8 & 3 & 2 \\
+4 & 16 & 4 & 3 \\
+5 & 32 & 5 & 4 \\
+6 & 64 & 6 & 5 \\
+\hline
+\end{tabular}
+\end{table}
+
+Then, the ratio of classical bits to transmitted qubits is
+
+\begin{equation}
+\label{eq:analysis-multipartite-efficiency}
+\eta=\frac{N}{N-1},
+\end{equation}
+
+which clearly approaches one as the number of qubits increases.
+
+Finally, a \(d\)-dimensional qudit requires at least \(n=\lceil\log_2 d\rceil\) qubits for its representation when in a qubit-based system. Consequently, a pair of qudits requires at least \(2\lceil\log_2 d\rceil\) qubits. These values represent theoretical register requirements. In this specific case, the generalized qudit implementation was performed numerically rather than on physical qubit hardware.
+
+These results highlight two different approaches to
+increasing the amount of classical information
+transmitted through superdense coding: increasing
+the dimension of the quantum systems or increasing
+the number of entangled subsystems.
+
+Particularly, the higher-dimensional bipartite
+protocol provides an advantage in terms of
+information capacity per transmitted quantum system.
+Its capacity scales as \(2\log_2 d\) bits per
+transmitted qudit, whereas the multipartite qubit
+protocol achieves \(N/(N-1)\) bits per transmitted
+qubit, a ratio that approaches one as the number
+of parties increases.
+
+Therefore, increasing the local dimension allows
+more classical information to be encoded per
+transmitted subsystem, while multipartite
+entanglement primarily extends the protocol to
+communication involving multiple senders.
+
+
+\section{Circuit Depth and Complexity}
+
+
+When evaluating the implementation of quantum protocols, two very important characteristics to keep in mind are circuit depth and gate count. The depth represents the number of sequential layers of operations. The gate count represents the total number of quantum gates required.
+
+In order to execute the circuits on IBM quantum hardware, they had to undergo transpilation, using Qiskit with optimization level 1. This way the original circuit is transformed into operations compatible with the selected backend. In this manner, the native gate set and qubit connectivity is taken into account. 
+
+The original and transpiled circuit depths obtained from the notebook are summarized in Table~\ref{tab:circuit_depth}.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of original and transpiled circuit depths.}
+\label{tab:circuit_depth}
+\begin{tabular}{|l|c|c|}
+\hline
+Protocol & Original depth & Transpiled depth \\
+\hline
+Standard, \(N=2\) & 5--7 & 1--11 \\
+Multipartite, \(N=3\) & 7--9 & 1--13 \\
+Multipartite, \(N=4\) & 9--11 & 1--15 \\
+\hline
+\end{tabular}
+\end{table}
+
+The ranges correspond to the different classical messages encoded by each protocol. The required operations depend on the message, meaning that different encoding combinations may produce circuits with different depths.
+
+One particular interesting result is that some transpiled circuits have a depth of only one. This occurs when the encoding is trivial and the transpiler can simplify the preparation and decoding operations, which cancel each other. In these cases, the resulting circuit may consist only of measurements. 
+
+One important result of this optimization is that the transpiled circuit does not necessarily execute every operation in the original protocol. In particular, when preparation and decoding operations cancel, the resulting circuit may no longer contain the entangling gates used in the theoretical construction. As a consequence, the measured performance describes the optimized circuit rather than the independent physical execution of every stage of the communication protocol. This distinction must be considered when interpreting the experimental results.
+
+In the case where operations must be expressed using gates and connectivity supported by the specific hardware, transpilation actually increased the circuit depth.
+
+The gate count also depends on the encoded message and the transpilation process. The number of two-qubit gates is relevant because these operations are generally more prone to errors than single-qubit gates.
+
+When the number of participating qubits increases, the GHZ preparation and decoding circuits require more controlled operations. As a consequence, the original circuit depth generally increases with the number of qubits.
+
+Hence, circuit complexity depends not only on the protocol itself, but also on its specific implementation and optimization for the target hardware. Possible influences of these differences on experimental performance will be discussed in the following section.
+
+\section{Experiments on IBM Quantum Hardware}
+
+Now, experiments are carried on actual quantum hardware provided by IBM Quantum, after the protocols have been verified in ideal simulation conditions. The purpose is to look into how the theoretical behavior of this protocol is influenced by the intrinsic noise of available quantum computers.
+
+The decoding success probabilities for the individual
+messages of the standard protocol are shown in
+Figure~\ref{fig:standard_hardware_success}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.80\textwidth]{figs/standard_hardware_success.png}
+    \caption{Mean decoding success probability for each
+    classical message in the standard superdense coding
+    protocol executed on IBM Fez quantum hardware.
+    Error bars represent the standard deviation across
+    three experimental runs.}
+    \label{fig:standard_hardware_success}
+\end{figure}
+
+The decoding success probabilities for the three-qubit
+multipartite protocol are shown in
+Figure~\ref{fig:multipartite_N3_hardware_success}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/multipartite_N3_hardware_success.png}
+    \caption{Mean decoding success probability for each
+    classical message in the three-qubit multipartite
+    superdense coding protocol executed on IBM Fez.
+    Error bars represent the standard deviation
+    across three experimental runs.}
+    \label{fig:multipartite_N3_hardware_success}
+\end{figure}
+
+The average decoding success rates of the three
+implemented protocols are compared in
+Figure~\ref{fig:hardware_protocol_comparison}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.80\textwidth]{figs/hardware_protocol_comparison.png}
+    \caption{Comparison of the average decoding success
+    rates obtained on IBM Fez for the standard
+    superdense coding protocol and the multipartite
+    protocols with $N=3$ and $N=4$. Error bars
+    represent the standard deviation across three
+    experimental runs.}
+    \label{fig:hardware_protocol_comparison}
+\end{figure}
+
+The experiment was executed on the \texttt{ibm\_fez} backend. 1024 measurements were used for each encoded classical message. This setup was repeated 3 times, in order to evaluate the consistency of the result.
+
+The three protocols tested were standard superdense coding with two qubits, multipartite superdense coding with three qubits, and multipartite superdense coding with four qubits.
+
+The generalized bipartite protocol with qudits was not implemented here because the available IBM quantum operates using qubits rather than native higher-dimensional quantum system.
+
+Note that, since the work no longer takes place in an ideal simulation, errors can come from various sources, such as imperfect quantum gates, decoherence, and measurement errors. As a result, we expect that the decoded message may not match the encoded one.
+
+The figure of merit used here is the success rate, i.e. the fraction of measurement results such that the decoded classical messages match the encoded ones.
+
+The average success rates obtained across the three experimental runs were:
+
+\begin{itemize}
+    \item Standard superdense coding: $93.20\%$
+    \item Multipartite superdense coding ($N=3$): $96.02\%$
+    \item Multipartite superdense coding ($N=4$): $94.27\%$
+\end{itemize}
+
+The corresponding standard deviations were approximately $0.64$, $0.07$, and $0.10$ percentage points. All three protocols achieved relatively high success rates on real quantum hardware, with only a small difference between the protocols.
+
+An interesting outcome is that both multipartite implementations resulted in a
+higher average decoding success rate than the standard
+bipartite implementation, when the experiments were performed
+on the IBM Fez backend. This observation suggests that, under the
+specific experimental conditions considered, the
+multipartite implementations exhibited better
+decoding reliability.
+
+However, this result does not establish a general
+advantage of multipartite superdense coding over
+the standard bipartite protocol. The measured
+performance depends on factors such as physical
+qubit selection, circuit transpilation, gate errors,
+and processor calibration conditions. Furthermore,
+some preparation and decoding operations were
+simplified or canceled during transpilation, meaning
+that the executed circuits did not always preserve
+the complete structure of the theoretical protocols.
+
+It must be noted that these experiments were performed on a single quantum processor, not between physically separated parties. The same quantum circuit hosted the preparation, encoding and decoding steps. During the transpilation process, some operation could end up being simplified or even canceled. Therefore, the measured success rate represents the performance of the implemented quantum circuits, not that of a complete quantum communication system.
+
+These results demonstrate the difference between the mathematically ideal behavior of superdense coding and its implementation on currently available quantum hardware.
+
+
+\section{Discussion of Results}
+
+The obtained results in this thesis confirmed the theoretical behavior of the superdense coding protocol among the different implementations. Both the retrieval of the encoded messages and the orthogonality of the encoded quantum states were verified. This was demonstrated for the standard two-qubit protocol, the generalized bipartite protocol with qudits having dimensions from \(d=2\) to \(d=6\), and also the multipartite protocols based on GHZ states.
+
+It was also demonstrated how the number of distinguishable classical messages depends on the structure of the quantum system. In the bipartite qudit case, the number of available messages increases as \(d^2\), corresponding to a theoretical information capacity of \(2\log_2 d\) bits per transmitted qudit. For the multipartite systems, multiple senders are allowed to contribute to the classical message by means of local operations. Thus, the principle of superdense coding is not restricted to the standard two-qubit system.
+
+By analyzing the complexity of the circuit, it was shown that the increase in the number of participating qubits usually requires additional quantum operations. The transpilation process showed that circuit depth also depends on the optimizations performed by the used hardware, as well as the particular message that is being sent. As a result, the practical complexity of a protocol can not be determined just from the number of qubits involved.
+
+By performing experiments on actual quantum hardware, it was shown that these protocols can be performed in non-ideal conditions, with the caveat of a reduced reliability. The average success rates were \(93.20\%\) for the standard protocol, \(96.02\%\) for the three-qubit multipartite protocol, and \(94.27\%\) for the four-qubit multipartite protocol.
+
+Overall, these results show that the theoretical behavior of superdense coding can be reproduced through ideal simulations. On one hand, the standard and multipartite protocols can also be implemented on existing quantum hardware. On the other hand, hardware experiments also show that imperfections in physical quantum devices can prevent the correct recovery of encoded classical messages.
+
+
+
+⋮⋮⋮⋮

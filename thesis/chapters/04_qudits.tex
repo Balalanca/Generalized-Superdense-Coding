@@ -1,0 +1,151 @@
+ 
+\chapter{Generalized Superdense Coding with Qudits}
+
+\section{Generalized Bell States}
+
+In the case of the standard two-dimensions, the Bell states form a basis of four maximally entangled two-qubit states. The extension of this idea to two qudits of dimension \(d\) will then have a joint Hilbert space of dimension \(d^2\).
+
+The reference state that is maximally entangled is defined as
+
+\begin{equation}\label{eq:qudit_reference_bell}
+|\Phi_{00}\rangle
+=
+\frac{1}{\sqrt d}
+\sum_{j=0}^{d-1}
+|j\rangle\otimes|j\rangle.
+\end{equation}
+
+The resulting set of \(d^2\) generalized Bell states is defined as~\cite{liu2002,werner2001}
+
+\begin{equation}\label{eq:generalized_bell_states}
+|\Phi_{mn}\rangle
+=
+\frac{1}{\sqrt d}
+\sum_{j=0}^{d-1}
+\omega^{jn}
+|j+m \bmod d\rangle\otimes|j\rangle,
+\end{equation}
+
+where \(m,n\in\{0,1,\ldots,d-1\},\) and \(\omega=e^{2\pi i/d},\) which satisfies \(\omega^d=1.\)
+The purpose of the two indices \(m\) and \(n\) is to label different generalized Bell states. The index \(m\) relates to a cyclic shift in the computational basis, and the index \(n\) introduces a phase component.
+
+Given that both indices can take \(d\) unique values, the construction produces \(d^2\) states in total. All resulting states are mutually orthogonal. Hence, they form a complete orthonormal basis for the two-qudit Hilbert space.
+
+In the basic case of \(d=2\), the generalized construction obviously reduces to the usual four Bell states used in standard superdense coding. For larger values of \(d\), it provides a larger set of distinguishable maximally entangled states. This set is the basis for the extension of superdense coding to higher-dimensional quantum systems~\cite{hu2018}.
+
+
+\section{Generalized Quantum Operations}
+
+Higher-dimensional superdense coding requires the creation of generalized Bell states, which we achieve by extending the usual Pauli \(X\) and \(Z\) operators to \(d\)-dimensional systems.
+
+The generalized shift operator \(X_d\) acts on the computational basis as
+
+\begin{equation}\label{eq:qudit_shift}
+X_d|j\rangle
+=
+|j+1 \bmod d\rangle.
+\end{equation}
+
+It shifts cyclically each basis state to the next one \(X_d^m|j\rangle=|j+m \bmod d\rangle\).
+
+The generalized phase operator \(Z_d\) is defined as
+
+\begin{equation}\label{eq:qudit_phase}
+Z_d|j\rangle
+=
+\omega^j|j\rangle,
+\end{equation}
+
+where \(\omega=e^{2\pi i/d}\) and therefore \(\omega^d=1.\)
+
+Applying the phase operator a number of \(n\) times results in \(Z_d^n|j\rangle=\omega^{jn}|j\rangle\).
+
+This combination of operations allows for the computational basis index and the phase of a qudit state to be modified independently
+
+\begin{equation}\label{eq:qudit_encoding_operator}
+X_d^m Z_d^n.
+\end{equation}
+
+ Since \(m\) and \(n\) can take values from \(0\) to \(d-1\), there are \(d^2\) possible combinations of these operations.
+
+When applied to one qudit of the shared maximally entangled state, these operators produce the entire set of \(d^2\) generalized Bell states used in the generalized superdense coding protocol.
+
+
+\section{Superdense Coding in Dimension $d$}
+
+The generalized superdense coding protocol replaces qubits with \(d\)-dimensional qudits, but otherwise follows the same principle as the standard qubit protocol.
+
+Alice and Bob initially share the maximally entangled state \( |\Phi_{00}\rangle = \frac{1}{\sqrt d}\sum_{j=0}^{d-1}|j\rangle\otimes|j\rangle \) (Eq.~\eqref{eq:qudit_reference_bell}).
+
+Alice encodes her classical message by applying one of the \(d^2\) possible operators to her qudit \(X_d^m Z_d^n\) (Eq.~\eqref{eq:qudit_encoding_operator}) with \(m,n\in\{0,1,\ldots,d-1\}\).
+
+The shared state becomes:
+
+\begin{equation}\label{eq:qudit_encoded_state}
+|\Phi_{mn}\rangle
+=
+\frac{1}{\sqrt d}
+\sum_{j=0}^{d-1}
+\omega^{jn}
+|j+m \bmod d\rangle
+\otimes
+|j\rangle.
+\end{equation}
+
+ Alice can encode \(d^2\) distinguishable classical messages, since there are \(d^2\) different pairs \((m,n)\)
+
+Now Alice sends her qudit to Bob. Bob possesses both qudits and so he can perform a measurement in the generalized Bell basis to determine which state \( |\Phi_{mn}\rangle \) was received.
+
+The amount of classical information represented by \(d^2\) possible messages is
+
+\begin{equation}\label{eq:qudit_capacity}
+\log_2(d^2)
+=
+2\log_2 d
+\end{equation}
+
+bits.
+
+Hence, by only transmitting a single \(d\)-dimensional qudit and using a shared maximally entangled pair, Alice can communicate using the generalized superdense coding protocol \(2\log_2 d\) classical bits of information.
+
+
+\section{Encoding and Decoding}
+
+The classical message in the generalized protocol is represented by the pair of integers \((m,n)\) with \(m,n\in\{0,1,\ldots,d-1\}\).
+
+Alice encodes the pair by applying the operator to her qudit of the shared entangled state, \(X_d^m Z_d^n\).
+
+The initial state \( |\Phi_{00}\rangle \) is transformed into the generalized Bell state \( |\Phi_{mn}\rangle \) (Eq.~\eqref{eq:generalized_bell_states}).
+
+After the encoding, Alice sends her qudit to Bob. Bob then holds both qudits and performs a measurement in the generalized Bell basis \(\left\{|\Phi_{mn}\rangle\right\}\).
+
+The generalized Bell states are mutually orthogonal, so the measurement outcome uniquely identifies the pair \(m, n\). Therefore, Bob can recover the classical message.
+
+As a consequence, the protocol establishes a one to one correspondence between the \(d^2\) possible encoding operations and the \(d^2\) possible generalized Bell measurement outcomes.
+ 
+\section{Implementation on Qubit-Based Systems}
+
+Despite the fact that generalized superdense coding is naturally formulated using \(d\)-dimensional qudits, most of the existing quantum computing platforms are based on qubits. In this kind of systems, a qudit can be represented using several qubits.
+
+To represent a \(d\)-dimensional system, the number of qubits required must satisfy \(2^n \geq d\), where \(n\) is the number of qubits used for the encoding. So, the minimum number of qubits is
+
+\begin{equation}\label{eq:qudit_qubit_register}
+n=\lceil \log_2 d \rceil.
+\end{equation}
+
+An example with a qutrit, which has three basis states, would be \(|0\rangle ,\ |1\rangle, \ |2\rangle\) and can be embedded into a two-qubit Hilbert space by assigning
+
+\begin{equation}\label{eq:qutrit_embedding}
+\begin{aligned}
+|0\rangle &\rightarrow |00\rangle, \\
+|1\rangle &\rightarrow |01\rangle, \\
+|2\rangle &\rightarrow |10\rangle.
+\end{aligned}
+\end{equation}
+
+Important to notice that the remaining two-qubit basis state, \(|11\rangle\), is not used in this encoding.
+
+Following this approach, higher-dimensional protocols can be simulated and implemented on qubit-based quantum computers. One concern would be that the larger qubit Hilbert space may contain unused states that do not correspond to valid qudit states. The quantum operations used in the protocol must then preserve the chosen qudit subspace.
+
+In order to study generalized superdense coding using qubit-based quantum circuits, even when the physical hardware doesn't directly provide native \(d\)-dimensional quantum states, the generalized shift and phase operations can be decomposed into sequences of gates acting on the qubits that encode each qudit.
+⋮⋮⋮⋮

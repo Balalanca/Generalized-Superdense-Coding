@@ -1,0 +1,253 @@
+ 
+\chapter{Multipartite Superdense Coding}
+
+\section{Multipartite Entanglement}
+
+In the case of the standard superdense protocol, the entangled resource is shared between two subsystems. In the multipartite case, the entangled state involves three or more subsystems.
+
+An example of multipartite entanglement is the Greenberger--Horne--Zeilinger state, or GHZ state. Its definition for three qubits is~\cite{greenberger1989}:
+
+\begin{equation}
+|GHZ\rangle
+=
+\frac{|000\rangle+|111\rangle}{\sqrt{2}}
+\label{eq:ghz_three_qubits}.
+\end{equation}
+
+
+The state cannot be written as a product between one qubit and the remaining two, hence the correlations in this state involve the three-qubit system as a whole.
+
+The GHZ state can be generalized to \(N\) qubits as
+
+\begin{equation}
+|GHZ_N\rangle
+=
+\frac{|0\rangle^{\otimes N}+|1\rangle^{\otimes N}}{\sqrt{2}}
+\label{eq:ghz_n_qubits},
+\end{equation}
+
+where \(N\) denotes the number of qubits.
+
+For systems of dimension \(d\), the multipartite qudit state that corresponds can be written as
+\begin{equation}
+|GHZ_{N,d}\rangle
+=
+\frac{1}{\sqrt{d}}
+\sum_{j=0}^{d-1}
+|j\rangle^{\otimes N}
+\label{eq:ghz_n_qudits}.
+\end{equation}
+
+For example, for \(d=2\) this expression reduces to the usual \(N\)-qubit GHZ state. This is the case that we will address in this section.
+
+
+The GHZ state showcased above is a member of a larger
+orthonormal basis. For a system of N qubits, this basis
+contains \(2^N\) mutually orthogonal GHZ-type states,
+which can be written as~\cite{liu2002}
+
+\begin{equation}
+|\Psi_{m_1,\ldots,m_{N-1},n}\rangle
+=
+\frac{1}{\sqrt{2}}
+\sum_{j=0}^{1}
+(-1)^{jn}
+|j\oplus m_1\rangle
+\otimes\cdots\otimes
+|j\oplus m_{N-1}\rangle
+\otimes|j\rangle,
+\label{eq:ghz_basis_qubits}
+\end{equation}
+
+where \(m_1,\ldots,m_{N-1},n\in\{0,1\}\), and
+\(\oplus\) denotes addition modulo two.
+
+The standard GHZ state corresponds to the case where
+all indices are zero. The remaining basis states can
+be obtained by applying suitable local encoding
+operations to the shared reference state.
+
+These \(2^N\) mutually orthogonal states form the
+basis used in multipartite superdense coding,
+allowing the encoded classical messages to be
+distinguished through a collective measurement.
+
+
+
+\section{Extension to Multiple Parties}
+
+When working in the multipartite setting, the entangled resource is distributed among more than only two subsystems. Depending on the chosen communication style, several parties may act as senders, while one party acts as the receiver~\cite{bruss2004}.
+
+
+If the shared multipartite state is denoted by \(|\Psi\rangle\) and the senders apply local unitary operations \(U_1,U_2,\ldots,U_k\) to their respective subsystems, then the encoded state can be written as
+
+\begin{equation}
+|\Psi_{\mathrm{enc}}\rangle
+=
+\left(
+U_1\otimes U_2\otimes\cdots\otimes U_k\otimes I
+\right)
+|\Psi\rangle
+\label{eq:multipartite_local_encoding_general}.
+\end{equation}
+
+After the local encoding operations are applied, the senders transmit their subsystems to the receiver. The receiver then performs a joint measurement on the complete multipartite system.
+
+As in the bipartite protocol, deterministic decoding requires that the possible encoded states are mutually orthogonal, i.e. they need to belong to an orthonormal set. If two different classical messages correspond to states \( |\Psi_i\rangle \) and \( |\Psi_j\rangle \), then
+
+\begin{equation}
+\langle\Psi_i|\Psi_j\rangle=0,
+\qquad i\neq j.
+\label{eq:multipartite_orthogonality}
+\end{equation}
+
+The orthogonality of the possible encoding states allows the receiver to tell the encoded messages apart with certainty.
+
+The dimension of the total Hilbert space proves not to be the only characteristic that determines the number of classical messages. How the entangled system is distributed among the senders and receivers also plays a crucial role, as each sender can apply operations only to the subsystem under their control.
+
+
+\section{Protocol Construction}
+
+
+Consider an \(N\)-partite GHZ state, \(|GHZ_N\rangle = (|0\rangle^{\otimes N} + |1\rangle^{\otimes N})/\sqrt{2}\).
+
+\noindent We consider a communication scenario involving \(N-1\) senders and one receiver, who initially share an \(N\)-qubit GHZ state. Each sender controls one of the first \(N-1\) qubits, while the receiver holds the final qubit. The senders encode classical information by applying local Pauli operations to their respective subsystems.
+
+The Pauli \(X\) and \(Z\) operators are defined by \(X|0\rangle = |1\rangle, \ X|1\rangle = |0\rangle\) and \(Z|0\rangle = |0\rangle, \ Z|1\rangle = -|1\rangle\).
+
+When working in the multipartite case, the allowed encoding operations must be chosen carefully. Not every combination of local Pauli operators produces a uniquely distinguishable state. One example is the case of applying the $Z$ operators to either the first or the second qubit of a three-qubit GHZ state produces the same resulting state. As a result, the receiver cannot distinguish which sender performed the operation~\cite{liu2002}.
+
+To make sure we have unambiguous decoding, the encoding operations
+must generate mutually orthogonal states. One possible approach is an asymmetrical one. We allow one designated sender to use the
+four operations \(I\), \(X\), \(Z\), and \(XZ\), while
+restricting each remaining sender to \(I\) and \(X\).
+This asymmetric assignment produces \(2^N\) possible
+combinations for a system of \(N\) qubits, corresponding
+to the number of states in the GHZ basis~\cite{liu2002}.
+
+One encoding operation that is possible is
+
+\begin{equation}
+U_{m_1,\ldots,m_{N-1},n}
+=
+X^{m_1}Z^n
+\otimes
+X^{m_2}
+\otimes\cdots\otimes
+X^{m_{N-1}}
+\label{eq:multipartite_encoding_operator},
+\end{equation}
+
+with \(m_1,\ldots,m_{N-1},n \in \{0,1\}\).
+
+The resulting encoded state is
+
+\begin{equation}
+|\Psi_{m_1,\ldots,m_{N-1},n}\rangle
+=
+\left(
+U_{m_1,\ldots,m_{N-1},n}
+\otimes I
+\right)
+|GHZ_N\rangle
+\label{eq:multipartite_encoded_state}.
+\end{equation}
+
+By expanding the expression, it gives
+
+\begin{equation}
+|\Psi_{m_1,\ldots,m_{N-1},n}\rangle
+=
+\frac{1}{\sqrt 2}
+\left(
+|m_1,m_2,\ldots,m_{N-1},0\rangle
++
+(-1)^n
+|1\oplus m_1,1\oplus m_2,\ldots,1\oplus m_{N-1},1\rangle
+\right)
+\label{eq:multipartite_expanded_state}.
+\end{equation}
+
+The parameters \(m_1,\ldots,m_{N-1}\) determine the shifts, while \(n\) determines the relative phase applied to the sender's subsystems. Since each parameter can take 2 possible values, a number of \(2^N\) distinct encoded states are produced.
+
+The encoded states coincide with the \(2^N\) mutually orthogonal GHZ-basis states introduced in Eq.~\eqref{eq:ghz_basis_qubits} in Section 5.1. Consequently, each combination of encoding parameters corresponds to a uniquely distinguishable quantum state, allowing the receiver to recover the classical message through an appropriate joint measurement.
+
+\section{Circuit Implementation}
+
+The circuit implemented below focuses on the multipartite qubit case, and it can be represented as a quantum circuit composed of three main phases: preparation of the entangled resource, local encoding, and decoding followed by measurement.
+
+For the qubit case, an \(N\)-qubit GHZ state can be prepared starting from \(|0\rangle^{\otimes N}\).
+
+A Hadamard gate is first applied to the first qubit \(|0\rangle \rightarrow \frac{|0\rangle+|1\rangle}{\sqrt{2}}\).
+
+ A sequence of CNOT gates is then applied with the first qubit acting as the control and each of the remaining qubits acting as targets. The resulting state is \(|GHZ_N\rangle = \frac{|0\rangle^{\otimes N}+|1\rangle^{\otimes N}}{\sqrt{2}}\).
+
+
+Once the preparation and distribution of the multipartite entangled state is over, the sender, or senders, apply the local encoding operations corresponding to the chosen classical message. In the qubit case, these operations are constructed from the Pauli \(X\) and \(Z\) gates. The \(X\) gates modify the computational-basis components of the state, while the \(Z\) gate modifies their relative phase.
+
+When the receiver gets the encoded qubits, he performs a joint decoding operation. This can be implemented by applying the inverse of the GHZ-state preparation circuit, as the CNOT and Hadamard gates are self-inverse. 
+For the encoding operation defined in Eq.~\eqref{eq:multipartite_encoding_operator} in Section 5.3, the decoding circuit transforms the encoded GHZ state into
+
+\begin{equation}
+|\Psi_{m_1,\ldots,m_{N-1},n}\rangle
+\longrightarrow
+|n, m_1\oplus m_2,\ldots
+m_1\oplus m_{N-1},m_1\rangle
+\label{eq:multipartite_decoding},
+\end{equation}
+
+up to an irrelevant global phase, where \(\oplus\) denotes addition modulo two.
+
+The first measured qubit provides the phase bit \(n\), while the last measured qubit provides the shift bit \(m_1\). The remaining shift bits can then be recovered using \(m_i = (m_1\oplus m_i)\oplus m_1, \ i=2,\ldots,N-1.\)
+
+Therefore, each encoded state corresponds to a unique computational basis measurement outcome, allowing the receiver to recover all \(N\) classical bits.
+
+Finally, the receiver measures all qubits in the computational basis and reconstructs the original classical message from the measurement outcome.
+
+An example of the complete three-qubit circuit is shown in
+Figure~\ref{fig:multipartite_circuit}, illustrating the
+preparation, encoding, decoding, and measurement stages.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/multipartite_3qubit_circuit.png}
+    \caption{Three-qubit multipartite superdense coding circuit
+    illustrating GHZ-state preparation, encoding with
+    $m_1=1$, $m_2=0$, and $n=1$, followed by decoding
+    and computational-basis measurements. Circuit generated using IBM Qiskit.}
+    \label{fig:multipartite_circuit}
+\end{figure}
+
+
+The same circuit structure can be generalized for qudits of dimension \(d\). This can be done by replacing the Hadamard gate with the \(d\)-dimensional quantum Fourier transform and the CNOT gates with generalized controlled-shift operations. Decoding needs the inverse of the preparation circuits, the inverse Fourier transform and inverse controlled-shift operations. The full higher-dimensional multipartite protocol is beyond the scope of this thesis.
+
+\section{Scaling with the Number of Parties}
+
+For an \(N\)-qubit GHZ state, the total Hilbert space has dimension \(2^N\), and so it contains at most \(2^N\) mutually orthogonal states.
+
+If the N-1 senders each control one of the first N-1 qubits and the receiver holds the final qubit, the local encoding operations can generate \(2^N\) distinct orthogonal multipartite states.
+
+Therefore, the maximum amount of classical information that can be encoded is
+
+\begin{equation}
+\log_2(2^N)=N
+\label{eq:multipartite_capacity}
+\end{equation}
+
+bits.
+
+In this configuration, the sender sends \(N-1\) qubits to the receiver. Hence, a summary of the protocol can be
+
+\begin{equation}
+N-1 \text{ transmitted qubits}
+\rightarrow
+N \text{ classical bits}.
+\label{eq:multipartite_resources}
+\end{equation}
+
+For \(N=2\), this of course reduces to the standard superdense coding protocol, where one transmitted qubit allows two classical bits to be communicated.
+
+The ratio between the number of classical bits communicated and the number of transmitted qubits is \(\frac{N}{N-1}\).
+
+As the number of parties increases, this ratio approaches one. As a result, the multipartite extension does not offer a continuous increase in the number of classical bits transmitted per qubit. But instead, its main interest is in extending superdense coding to distributed multipartite systems and allowing information to be encoded through correlations shared among several qubits.
+

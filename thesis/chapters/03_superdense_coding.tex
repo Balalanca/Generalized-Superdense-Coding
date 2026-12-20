@@ -1,0 +1,276 @@
+ 
+\chapter{Superdense Coding}
+
+\section{The Standard Superdense Coding Protocol}
+
+Superdense coding is a quantum communication protocol which allows the transmission of two classical bits of information by sending a single qubit, provided that the receiver and sender share an entangled pair at the start. The protocol relies on the fact that local operations on one of the qubits of an entangled pair can transform the joint two-qubit system into different distinguishable states~\cite{bennett1992}.
+
+Consider two parties, Alice and Bob. Before communication begins, they share the Bell state
+
+\begin{equation}
+|\Phi^+\rangle
+=
+\frac{1}{\sqrt{2}}
+\left(
+|00\rangle + |11\rangle
+\right)
+\label{eq:standard-bell-resource}.
+\end{equation}
+
+Alice holds the first qubit, Bob the second. Alice's goal is to transmit one of four possible classical messages: \(00,\ 01,\ 10, \ 11\).
+
+In order to encode the specific message, Alice applies one of the four unitary operations to her qubit. The shared state is transformed into one of the four Bell states, with respect to the chosen operation. Alice then sends her qubit to Bob.
+
+After receiving Alice's qubit, Bob holds both qubits of the system. He then performs a joint decoding operation that transforms the four Bell states into the four computational basis states \(|00\rangle\ ,\ |01\rangle\ , \ |10\rangle\ , \ |11\rangle\).
+
+Therefore, a final measurement in the computational basis allows Bob to determine which two-bit message Alice encoded.
+
+The main feature of the protocol is that only one qubit is physically transmitted during the communication process, while two classical bits are recovered by Bob. This is possible because of the entanglement shared by Alice and Bob before the message is sent. The entangled pair acts as a pre-established quantum resource that allows for an increase in the amount of classical information that can be received per qubit
+
+
+\section{Mathematical Formulation}
+
+The standard superdense coding protocol starts from the maximally entangled Bell state \(|\Phi^+\rangle = \frac{1}{\sqrt{2}} \left( |00\rangle + |11\rangle \right)\).
+
+Alice only acts on the first qubit, and Bob's qubit remains unchanged. The four possible encoding operations are represented by \(U \otimes I\), with \(U \in \{I,X,Z,XZ\}\), and the identity operator:
+
+\[
+I=
+\begin{pmatrix}
+1 & 0\\
+0 & 1
+\end{pmatrix},
+\]
+
+while the Pauli-\(X\) and Pauli-\(Z\) operators are
+
+\[
+X=
+\begin{pmatrix}
+0 & 1\\
+1 & 0
+\end{pmatrix},
+\qquad
+Z=
+\begin{pmatrix}
+1 & 0\\
+0 & -1
+\end{pmatrix}.
+\]
+
+If Alice wants to encode the message \(00\), she applies the identity operator. So, the state is unchanged:
+
+\begin{equation}
+(I\otimes I)|\Phi^+\rangle
+=
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt{2}}
+\label{eq:standard-identity-encoding}.
+\end{equation}
+
+To encode the message \(01\), Alice applies \(X\). Remembering \(X|0\rangle=|1\rangle,\ X|1\rangle=|0\rangle\), we obtain
+
+\begin{equation}
+(X\otimes I)|\Phi^+\rangle
+=
+\frac{1}{\sqrt{2}}
+\left(
+|10\rangle+|01\rangle
+\right)
+=
+|\Psi^+\rangle
+\label{eq:standard-x-encoding}.
+\end{equation}
+
+For the message \(10\), Alice has to apply \(Z\). Since \(Z|0\rangle=|0\rangle, \ Z|1\rangle=-|1\rangle\), the resulting state is
+
+\begin{equation}
+(Z\otimes I)|\Phi^+\rangle
+=
+\frac{1}{\sqrt{2}}
+\left(
+|00\rangle-|11\rangle
+\right)
+=
+|\Phi^-\rangle
+\label{eq:standard-z-encoding}.
+\end{equation}
+
+Lastly, for the message \(11\), Alice applies the combined operation \(XZ\). This results in
+
+\begin{equation}
+(XZ\otimes I)|\Phi^+\rangle
+=
+\frac{1}{\sqrt{2}}
+\left(
+|10\rangle-|01\rangle
+\right)
+\label{eq:standard-xz-encoding}.
+\end{equation}
+
+Importantly, this state differs from \(|\Psi^-\rangle = \frac{1}{\sqrt{2}} \left( |01\rangle-|10\rangle \right)\) only by an overall factor of \(-1\). But because a global phase does not affect the physical state, the two states are physically equivalent.
+
+The complete encoding can be described as
+
+\[
+\begin{array}{c|c|c}
+\text{Classical message} &
+\text{Operation} &
+\text{Resulting Bell state} \\
+\hline
+00 & I & |\Phi^+\rangle \\
+01 & X & |\Psi^+\rangle \\
+10 & Z & |\Phi^-\rangle \\
+11 & XZ & |\Psi^-\rangle
+\end{array}
+\]
+
+The four Bell states are mutually orthogonal
+
+\begin{equation}
+\langle \Phi^+|\Phi^-\rangle
+=
+\langle \Phi^+|\Psi^+\rangle
+=
+\langle \Phi^+|\Psi^-\rangle
+=
+0.
+\label{eq:standard-bell-orthogonality}
+\end{equation}
+
+with analogous relations holding for every other pair of distinct Bell states.
+
+This specific orthogonality is crucial to the protocol, because it allows Bob to distinguish perfectly between the four possible encoded states the moment both qubits are in his possession.
+
+
+\section{Circuit Implementation}
+
+
+The standard superdense coding protocol can be represented as a quantum circuit that is composed of an entanglement stage, encoding stage, and decoding stage.
+
+It begins with two qubits initialized in the state \(|00\rangle.\)
+
+A Hadamard gate is first applied to the first qubit to create the shared Bell state:
+
+\begin{equation}
+(H\otimes I)|00\rangle
+=
+\frac{1}{\sqrt{2}}
+\left(
+|00\rangle+|10\rangle
+\right)
+\label{eq:standard-hadamard-preparation}.
+\end{equation}
+
+Then, a controlled-NOT gate is applied, using the first qubit as the control and the second qubit as target, resulting in:
+
+\begin{equation}
+\mathrm{CNOT}
+\frac{1}{\sqrt{2}}
+\left(
+|00\rangle+|10\rangle
+\right)
+=
+\frac{1}{\sqrt{2}}
+\left(
+|00\rangle+|11\rangle
+\right)
+=
+|\Phi^+\rangle
+\label{eq:standard-cnot-preparation}.
+\end{equation}
+
+At this point, Alice holds the first qubit and Bob holds the second.
+
+Alice now encodes her two classical bits by applying one of the operations to her qubit: \(I,\ X,\ Z,\  XZ\).
+
+After the encoding operation is finished, Alice transmits her qubit to Bob.
+
+Bob then applies the decoding circuit. Firstly, he applies a controlled-NOT gate with the received qubit as the control. He then applies a Hadamard gate to the first qubit.
+
+The decoding transformation is
+
+\begin{equation}
+(H\otimes I)\,\mathrm{CNOT}
+\label{eq:standard-decoding-operator}.
+\end{equation}
+
+Its action on the four Bell states is
+
+\begin{equation}
+\begin{aligned}
+|\Phi^+\rangle &\longrightarrow |00\rangle, \\
+|\Psi^+\rangle &\longrightarrow |01\rangle, \\
+|\Phi^-\rangle &\longrightarrow |10\rangle, \\
+|\Psi^-\rangle &\longrightarrow |11\rangle.
+\end{aligned}
+\label{eq:standard-bell-decoding-map}
+\end{equation}
+
+In the end, Bob measures both qubits in the computational basis. Since each of the Bell states is mapped to a different computational basis state, the measurement outcome directly exposes the two classical bits encoded by Alice.
+
+The complete circuit can therefore be viewed as two opposite processes. The first Hadamard and CNOT gates transform a computational basis state into an entangled Bell state, while the final CNOT and Hadamard gates reverse this transformation and convert the Bell basis back into the computational basis for measurement.
+
+An example of the complete circuit is shown in Figure~\ref{fig:standard_sdc_circuit}, illustrating the protocol for the classical message 01.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/standard_sdc_circuit}
+    \caption{Quantum circuit implementing the standard
+    superdense coding protocol for a selected classical
+    message, generated using IBM Qiskit.}
+    \label{fig:standard_sdc_circuit}
+\end{figure}
+
+
+\section{Information Capacity and Required Resources}
+
+The main advantage of standard superdense coding is that two classical bits can be communicated by transmitting a single qubit, provided that Alice and Bob share an entangled pair beforehand.
+
+Alice can encode one of four possible messages, \(00,\ 01,\ 10,\ 11\) into the four Bell states. Since four is the number of possible messages, that implies that the amount of classical information represented is \(log_2 4 = 2\) bits.
+
+However, during the communication stage Alice physically only sends one qubit to Bob. Then, the protocol can be formulated as
+
+\begin{equation}
+1 \text{ transmitted qubit}
++
+1 \text{ pre-shared ebit}
+\longrightarrow
+2 \text{ classical bits}
+\label{eq:standard-resource-summary}
+\end{equation}
+
+An ebit is a unit of entanglement related to the amount of entanglement contained in one maximally entangled pair of qubits~\cite{nielsen2010}. In the standard superdense coding protocol, this entanglement is provided by the Bell state \(|\Phi^+\rangle = \frac{|00\rangle+|11\rangle}{\sqrt{2}}.\)
+
+It is essential to differentiate the transmitted quantum system and the pre-shared entanglement. Before Alice even encodes her message, the Bell pair must have already been distributed between the two parties. As a consequence, superdense coding does not create two classical bits of communication from a single isolated qubit, but instead, it uses previously established entanglement as an additional communication resource.
+
+
+The required resources for one execution of the standard protocol are:
+
+\begin{itemize}
+    \item one shared maximally entangled pair of qubits;
+    \item one transmitted qubit;
+    \item local unitary operations for encoding;
+    \item a two-qubit decoding operation;
+    \item a final measurement in the computational basis.
+\end{itemize}
+
+This increase in classical communication capacity comes from the combination of both the transmitted qubit and the previously shared entanglement. Without a shared Bell pair, a single qubit is not sufficient to deterministically distinguish four classical messages.
+
+This resource-based interpretation translates even better when the protocol is generalized to higher-dimensional systems, where a single transmitted qudit can encode a larger number of classical messages.
+
+
+\section{Limitations of the Standard Protocol}
+
+Even though standard superdense coding showcases a clear communication advantage, it does rely on several assumptions and has some important limitations.
+
+Firstly, it requires Alice and Bob to share a maximally entangled pair before communication even begins. Hence, the creation and sharing of this entanglement are additional resources that must be available in advance. In actual practical systems, distributing and preserving entanglement can prove to be difficult because quantum states are sensitive to noise and decoherence.
+
+Secondly, the standard protocol is clearly based on two-dimensional quantum systems. Alice encodes her message by the application of one of the four operations to a qubit, producing one of four Bell states. Therefore, the protocol naturally supports four distinguishable messages and hence two classical bits of information.
+
+Then, the protocol also assumes ideal quantum operations and some ideal communication channel. In a practical context, imperfect gates, transmission losses, decoherence and measurement errors could reduce the probability of correctly recovering the encoded message.
+
+Additionally, in order to achieve a successful decoding, Bob needs to perform a joint operation on both qubits. This implies that Bob must be able to coherently manipulate the two-qubit system before measurement.
+
+The aforementioned limitations motivate the study of a more general form of superdense coding. Particularly, by replacing qubits with higher-dimensional quantum systems, we allow the protocol to use a larger set of mutually orthogonal entangled states. This leads to generalized superdense coding with qudits. The number of possible encoded messages and the corresponding classical information capacity can increase with the dimension of the quantum system.

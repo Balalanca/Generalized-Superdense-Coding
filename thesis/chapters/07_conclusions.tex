@@ -1,0 +1,42 @@
+
+\chapter{Conclusions and Future Work}
+
+\section{Conclusions}
+
+In this thesis, we have investigated two generalizations of the standard superdense coding protocol, i.e. the generalized bipartite superdense coding with higher-dimensional quantum systems and multipartite superdense coding using GHZ states.
+
+The protocols were then compared with the standard two-qubit protocol through ideal simulations, using both Qiskit and NumPy. The standard and multipartite protocols were also implemented on real quantum hardware provided by IBM Quantum.
+
+The obtained results confirmed the theoretical behavior of both generalizations. Both the retrieval of the encoded messages and the orthogonality of the encoded quantum states were verified.
+
+It was also demonstrated that both generalizations allow an increase in the total number of distinguishable classical messages, when compared to the standard protocol. In the generalized bipartite case, this is achieved by increasing the dimension of the quantum systems. In the multipartite case, multiple senders contribute to the encoded classical message through local operations.
+
+Overall, these results show that the principle of superdense coding can be extended beyond the standard two-qubit system, while the experiments on actual quantum hardware also demonstrate the practical limitations introduced by noise and imperfections.
+
+\section{Limitations}
+
+Even though the implemented protocols were verified under ideal conditions, multiple limitations must be taken into account when looking at the results.
+
+Firstly, the implementation of the generalized bipartite protocol with qudits relied on numerical state-vector calculations, not on quantum circuits executed on physical hardware. This did indeed allow for the verification of the encoding and decoding procedures for different dimensions, but it didn't account for the practical difficulties associated with the preparation, manipulation, and measuring of higher-dimensional quantum systems. As a consequence, the results show the mathematical correctness of the protocol under ideal conditions, but not its experimental feasibility.
+
+Secondly, the hardware experiments have to be taken into account. These were performed on a single IBM quantum processor, with a limited number of qubits, and three experimental runs. The success rate that was measured depends on factors such as gate errors, decoherence, measurement errors, qubit connectivity, and the transpilation process. The calibration conditions of the processor may change over time. This implies that the experimental results can not be generalized to other quantum processors or used to determine if one protocol is inherently more reliable than another.
+
+The system size is also relevant in our experiment. In the ideal simulations, the multipartite protocols were verified for up to six qubits, but the hardware experiments only looked at systems with up to four qubits. As a result, the work does not establish how the reliability of the protocols changes as number of systems increases further.
+
+Lastly, no investigation of the individual noise sources was performed, or their contributions to decoding errors. The evaluation focused primarily on the probability of correctly recovering the encoded message. Effects of error correction and mitigation techniques were not investigated.
+
+Despite the fact that these limitations do not affect the theoretical validity of the protocols, they do restrict the conclusions that can be drawn about their performance and scalability on physical quantum hardware.
+
+\section{Possible extensions}
+
+A couple of feasible directions for further work can be identified, based on the results and the limitations reached in this thesis.
+
+One possible direction would be to investigate the generalized multipartite superdense coding with higher-dimensional quantum systems. This would combine the two particularities studied separately in this thesis. This would allow multiple senders to perform encoding operations on shared entangled qudits. This extension requires the construction of appropriate multipartite entangled states, encoding operators, and decoding procedures.
+
+Another approach would be extending the experimentation of the already implemented protocols. Different quantum processors, number of qubits, and repetitions would allow for a more systematic analysis of the results. It would also be useful to investigate the effect that circuit depth, gate count, and hardware connectivity have on the success rate.
+
+Additionally, a suitable addition would be adding realistic noise models when working with the simulations, in order to identify the effects of different error sources, like gate imperfections, decoherence, and measurement errors. Then, a better understanding of the discrepancies between ideal and physical implementation could be extracted. Error mitigation techniques would also be appropriate to investigate in this direction, in order to determine if the reliability of the protocols could be improved.
+
+Finally, the generalized bipartite protocol could be investigated using physical higher-dimensional quantum systems, not just numerical simulations. This would call for a study of the practical challenges of implementing superdense coding with qudits, and to compare theoretical predictions with experimental observations.
+
+These extensions could provide a better understanding of the practical implementation of superdense coding. A stronger grasp of the challenges involved in extending quantum communication protocols to larger and higher-dimensional systems would aid future experiments.

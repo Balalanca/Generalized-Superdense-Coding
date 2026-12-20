@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env*
+build/
+dist/
+results/hardware/
+*.log
+*.aux
+*.out
+*.bbl
+*.blg
+*.toc

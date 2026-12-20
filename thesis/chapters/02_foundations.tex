@@ -1,0 +1,300 @@
+                     
+\chapter{Foundations of Quantum Information}
+
+\section{Qubits and Quantum States}
+
+A classical bit may occupy one of the two possible states, 0 or 1. In quantum information, the corresponding elementary unit is the qubit. The qubit is represented by a normalized state vector inside a two-dimensional complex Hilbert space. It can be written as~\cite{nielsen2010}:
+
+\begin{equation}
+|\psi\rangle = \alpha |0\rangle + \beta |1\rangle,
+\label{eq:qubit-state}
+\end{equation}
+
+where \(\alpha,\beta \in \mathbb{C}\) are the probability amplitudes satisfying the normalization condition, i.e.
+
+\begin{equation}
+|\alpha|^2 + |\beta|^2 = 1.
+\label{eq:qubit-normalization}
+\end{equation}
+
+The computational basis states are then defined as:
+
+\begin{equation}
+|0\rangle =
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+,\qquad
+|1\rangle =
+\begin{pmatrix}
+0\\
+1
+\end{pmatrix}
+.\label{eq:computational-basis}
+\end{equation}
+
+Differently from a classical bit, a qubit can exist in a superposition of its basis states. The coefficients \(\alpha\) and \(\beta\) determine the probabilities associated with a measurement in the computational basis, as \(P(0)=|\alpha|^2\), \(P(1)=|\beta|^2\).
+
+After the measurement, the state collapses into one of the basis states according to these probabilities.
+
+
+Quantum states that only differ by a global phase represent the same physical state. Therefore, the states \(|\psi\rangle\) and \(e^{i\phi}|\psi\rangle\) are physically equivalent for any real phase \(\phi\). However, relative phases between amplitudes are physically significant. That is because they affect interference and the action of quantum gates.
+
+The qubits' ability  to exist in coherent superpositions is one of the most important features that distinguishes quantum information processing from classical information. It forms the basis for quantum communication protocols such as superdense coding.
+
+\section{Multi-Qubit Systems and Tensor Products}
+
+When the quantum system contains more than a single qubit, the state space of the complete system is obtained by the tensor product of the individual qubit state spaces.
+
+So for two qubits, each described by a two-dimensional Hilbert space, the combined system therefore has dimension \(2 \times 2 = 4.\)
+
+The computational basis of the two-qubit system is \(|00\rangle,\quad |01\rangle,\quad |10\rangle,\quad |11\rangle\).
+
+These basis states are obtained using tensor products, like \(|00\rangle = |0\rangle \otimes |0\rangle,\) and using the vector representation of the computational basis,
+
+\begin{equation}
+|00\rangle =
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+\otimes
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+=
+\begin{pmatrix}
+1\\
+0\\
+0\\
+0
+\end{pmatrix}.
+\label{eq:tensor-product-example}
+\end{equation}
+
+Similarly,
+
+\begin{equation}
+|01\rangle =
+\begin{pmatrix}
+0\\
+1\\
+0\\
+0
+\end{pmatrix},
+\qquad
+|10\rangle =
+\begin{pmatrix}
+0\\
+0\\
+1\\
+0
+\end{pmatrix},
+\qquad
+|11\rangle =
+\begin{pmatrix}
+0\\
+0\\
+0\\
+1
+\end{pmatrix}.
+\label{eq:two-qubit-basis-vectors}
+\end{equation}
+
+Therefore, a general two-qubit state can be written as
+
+\begin{equation}
+|\psi\rangle =
+\alpha_{00}|00\rangle +
+\alpha_{01}|01\rangle +
+\alpha_{10}|10\rangle +
+\alpha_{11}|11\rangle,
+\label{eq:two-qubit-state}
+\end{equation}
+
+where the squared amplitudes satisfy the normalization condition for a probability distribution
+
+\begin{equation}
+|\alpha_{00}|^2 +
+|\alpha_{01}|^2 +
+|\alpha_{10}|^2 +
+|\alpha_{11}|^2 = 1.
+\label{eq:two-qubit-normalization}
+\end{equation}
+
+In general, if a system has \(n\) qubits, the state space is of dimension \(2^n\).
+
+The tensor product formalism is vital for describing composite quantum systems. It also allows the existence of states that cannot be written as tensor products of individual qubit states. These states are called entangled states and play a central role in superdense coding.
+
+\section{Quantum Gates and Circuits}
+
+Quantum gates describe operations applied to quantum states. They are represented mathematically by unitary matrices. A matrix \(U\) is unitary if
+
+\begin{equation}
+U^\dagger U = I,
+\label{eq:unitarity}
+\end{equation}
+
+where \(U^\dagger\) is the conjugate transpose of \(U\) and $I$ is the identity matrix. The existence of unitary matrices guarantees that the normalization of a quantum state is preserved during its evolution.
+
+For a single qubit, several gates are particularly important. The Pauli-\(X\) gate is given by
+
+\begin{equation}
+X =
+\begin{pmatrix}
+0 & 1\\
+1 & 0
+\end{pmatrix}.
+\label{eq:pauli-x}
+\end{equation}
+
+It exchanges the computational basis states \(X|0\rangle = |1\rangle\), \(X|1\rangle = |0\rangle\)
+
+The Pauli-\(Z\) gate is defined as
+
+\begin{equation}
+Z =
+\begin{pmatrix}
+1 & 0\\
+0 & -1
+\end{pmatrix}.
+\label{eq:pauli-z}
+\end{equation}
+
+It changes the relative phase of the \(|1\rangle\) component as \(Z|0\rangle = |0\rangle\), \(Z|1\rangle = -|1\rangle\).
+
+Another important operation is the Hadamard gate:
+
+\begin{equation}
+H =
+\frac{1}{\sqrt{2}}
+\begin{pmatrix}
+1 & 1\\
+1 & -1
+\end{pmatrix}.
+\label{eq:hadamard}
+\end{equation}
+
+It transforms the computational basis states into the superposition states \(H|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}\), \(H|1\rangle = \frac{|0\rangle - |1\rangle}{\sqrt{2}}\).
+
+When working with multi-qubit systems, gates may act on one or more qubits. A fundamental two-qubit gate is the controlled-NOT, or CNOT, gate. Its behavior depends on a control qubit and a target qubit. The target qubit is flipped when the control qubit is in state \( |1\rangle \), and remains unchanged when the control qubit is in state \( |0\rangle \).
+
+Its action on the computational basis is
+
+\begin{equation}
+\begin{aligned}
+|00\rangle &\rightarrow |00\rangle, \qquad |01\rangle \rightarrow |01\rangle,\\
+|10\rangle &\rightarrow |11\rangle, \qquad |11\rangle \rightarrow |10\rangle.
+\end{aligned}
+\label{eq:cnot-action}
+\end{equation}
+
+As a result, quantum circuits represent sequences of such operations applied to one or more qubits. Gates are applied in a predefined order. The resulting circuit determines the transformation of the initial quantum state.
+
+The Hadamard and CNOT gates are particularly relevant to superdense coding because they are used to create and manipulate entangled Bell states. The Pauli-X and Pauli-Z gates are also central to the encoding stage of the protocol.
+
+
+\section{Measurements}
+
+Information is extracted from a quantum system by means of a measurement. Before a measurement, a qubit may exist in a superposition of basis states \(|\psi\rangle = \alpha |0\rangle + \beta |1\rangle\).
+
+If a qubit is measured in the computational basis, the possible outcomes are \(0\) and \(1\). According to the Born rule~\cite{nielsen2010}, the probability of obtaining each one of the outcomes is determined by the squared magnitude of the corresponding probability amplitude \(P(0) = |\alpha|^2\), \(P(1) = |\beta|^2\).
+
+Since the quantum state is normalized, \(|\alpha|^2 + |\beta|^2 = 1.\)
+
+After the measurement, the state collapses on the basis state associated with the observed outcome. If the outcome is \(0\), the post-measurement state becomes \( |0\rangle \), and if the outcome is \(1\), the state becomes \( |1\rangle \).
+
+Similarly, in the context of multi-qubit systems, a measurement can be performed in the computational basis. For example, a two-qubit state \(|\psi\rangle = \alpha_{00}|00\rangle + \alpha_{01}|01\rangle + \alpha_{10}|10\rangle + \alpha_{11}|11\rangle\) produces one of the four following possible outcomes \(00\), \(01\), \(10\), or \(11\), with the respective probabilities \(|\alpha_{00}|^2,\quad |\alpha_{01}|^2,\quad |\alpha_{10}|^2,\quad |\alpha_{11}|^2.\)
+
+
+Measurements are fundamental to quantum communication because they represent the only way in which classical information can be obtained from a quantum system. In the example of superdense coding, the receiver performs a sequence of quantum operations followed by measurement in order to determine which classical message was encoded by the sender.
+
+
+\section{Entanglement and Bell States}
+
+Entanglement is the quantum phenomenon in which a tensor product of the states of the individual subsystems can not be used to describe the state of a composite system.
+
+For example, the two-qubit state is entangled
+
+\begin{equation}
+|\Phi^+\rangle =
+\frac{1}{\sqrt{2}}
+\left(
+|00\rangle + |11\rangle
+\right),
+\label{eq:bell-phi-plus}
+\end{equation}
+
+because it can not be written in the form \(|\psi\rangle_A \otimes |\phi\rangle_B.\)
+
+The four maximally entangled two-qubit Bell states are~\cite{nielsen2010}
+
+\begin{equation}
+\begin{aligned}
+|\Phi^+\rangle &= \frac{1}{\sqrt{2}}\left(|00\rangle + |11\rangle\right),\\
+|\Phi^-\rangle &= \frac{1}{\sqrt{2}}\left(|00\rangle - |11\rangle\right),\\
+|\Psi^+\rangle &= \frac{1}{\sqrt{2}}\left(|01\rangle + |10\rangle\right),\\
+|\Psi^-\rangle &= \frac{1}{\sqrt{2}}\left(|01\rangle - |10\rangle\right).
+\end{aligned}
+\label{eq:bell-basis}
+\end{equation}
+
+These four states form an orthonormal basis of the two-qubit Hilbert space. Therefore, they are fully distinguishable by an appropriate joint measurement.
+
+A Bell state can be generated by applying a Hadamard gate to one qubit and then applying a CNOT gate. For example, starting from \(|00\rangle\).
+
+We apply the Hadamard gate to the first qubit: \(\frac{1}{\sqrt{2}} \left( |00\rangle + |10\rangle \right)\).
+
+Then, applying a CNOT gate with the control qubit as the first qubit and the second as target yields: \(\frac{1}{\sqrt{2}} \left( |00\rangle + |11\rangle \right) = |\Phi^+\rangle\).
+
+Entanglement is the most important resource used in superdense coding. Because an entangled pair is shared before communication is started, the sender can transform that state into one of four orthogonal Bell states by only using local operations. These states can be distinguished by the receiver, thus allowing the transmission of two classical bits by receiving only a single qubit.
+
+
+\section{Qudits and Higher-Dimensional Quantum Systems}
+
+A qubit can be generalized to a \(d\)-dimensional quantum system. The result is called a qudit~\cite{nielsen2010}. The two computational basis states \(|0\rangle\) and \(|1\rangle\) are no longer sufficient to describe the basis. We instead describe it using the basis: \(|0\rangle, |1\rangle, \ldots, |d-1\rangle\).
+
+Then, a general state of a qudit can be written as
+
+\begin{equation}
+|\psi\rangle =
+\sum_{j=0}^{d-1} \alpha_j |j\rangle
+\label{eq:qudit-state}.
+\end{equation}
+
+The complex amplitudes satisfy the normalization condition
+
+\begin{equation}
+\sum_{j=0}^{d-1} |\alpha_j|^2 = 1
+\label{eq:qudit-normalization}.
+\end{equation}
+
+For a single qudit, the state space has dimension \(d\). For a composite system made of two qudits, the joint state space is obtained through the tensor product and has dimension \(d^2\)
+
+Generally, a system composed of \(n\) qudits has a Hilbert space of dimension \(d^n\).
+
+
+Many operations designed for qubits can be generalized to higher-dimensional systems. Two important examples are the generalized shift and phase operators.  The shift operator \(X_d\) acts on the computational basis according to
+
+\begin{equation}
+X_d |j\rangle =
+|j+1 \bmod d\rangle
+\label{eq:qudit-shift}.
+\end{equation}
+
+The phase operator \(Z_d\) is defined by
+
+\begin{equation}
+Z_d |j\rangle =
+\omega^j |j\rangle
+\label{eq:qudit-phase},
+\end{equation}
+
+
+where \(\omega = e^{2\pi i/d}\) is a complex number satisfying \( \omega^d = 1 \).
+
+For the case \(d=2\), these operators reduce to the usual Pauli-\(X\) and Pauli-\(Z\) operations.
+
+The fact that a higher-dimensional quantum system allows for a larger set of mutually distinguishable entangled states to be constructed is what makes them relevant to superdense coding. As we will show in this work, the number of classical messages that can be encoded using a shared entangled state increases with the dimension of the quantum system.

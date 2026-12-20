@@ -1,0 +1,53 @@
+
+% 01_introduction.tex
+\chapter{Introduction}
+
+\section{Background and Motivation}
+
+Quantum information theory studies how information can be represented, processed, and transmitted, by use of quantum mechanical systems. When working with classical information, the representation used is the bit. Quantum information, on the other hand, is described through quantum states that can exhibit properties like superposition and entanglement. These properties are the key that allow the existence of communication and computational protocols that do not have a classical equivalent~\cite{nielsen2010}.
+
+In 1992, Bennett and Wiesner proposed one particularly important application of quantum entanglement in the context of quantum communication, the superdense coding protocol~\cite{bennett1992}. In the standard case, the protocol shows how two classical bits of information can be transmitted by only sending one qubit away, given that the sender and receiver share one maximally entangled pair at the start. In this way, entanglement can be used as a resource in quantum communication.
+
+In the standard protocol, two parties are considered, alongside a shared pair of qubits. This can then be extended to more complex systems. On the one hand, higher-dimensional systems, referred to as qudits, allow for more distinguishable entangled states to be created. On the other hand, multipartite entanglement enables the investigation of communication scenarios where multiple senders share a common entangled resource ~\cite{liu2002}.
+
+These generalizations are compelling because they raise multiple questions regarding information capacity, resource requirements, and encoding procedures, and how all of these change with the dimension and structure of the chosen quantum system. While these protocols can be implemented under ideal conditions, and thus establishing what is possible under these conditions, implementing them also on quantum hardware introduces additional challenges associated with imperfect operations and measurement errors.
+
+\section{Objectives of the Thesis}
+
+The main purpose of this thesis is to investigate the principles of superdense coding, and to also analyze how the protocol could be generalized beyond the standard two-qubit system. Focus will be placed on the mathematical formulation of the protocols, their respective information capacities, and the computational implementations.
+
+Firstly, we review the theoretical foundation of the standard protocol, touching on the role of entanglement, encoding and decoding operations, and the quantum resources needed for communication.
+
+The main goal is to investigate two generalizations of the standard protocol. The first generalization describes bipartite systems of higher dimensions, where qudits take the place of qubits. The second one goes into multipartite systems based on GHZ states, allowing multiple senders to participate in the process. Both are investigated in terms of their mathematical construction and information capacity.
+
+Additionally, another objective is to implement and verify these protocols computationally. By means of ideal simulations, it should be determined if all possible classical messages can be correctly recovered and whether the encoded quantum states satisfy the expected orthogonality properties. An investigation of the relationship between information capacity, system size, and resource requirements is also addressed.
+
+Finally, this thesis aims to examine how the implemented qubit-based protocols are processed on real quantum hardware. Then, a comparison between experimental decoding success rates and the ideal behavior will be conducted. This seeks to identify practical limitations and examine how imperfections in the used hardware affect the reliability of the communication protocols.
+
+\section{Scope and Methodology}
+
+The scope of this thesis is limited to three specific configurations of the protocol: The standard bipartite protocol with qubits, the generalized bipartite protocol with qudits, and the multipartite protocol with GHZ states composed of qubits. 
+
+In the theoretical analysis focus is placed on the mathematical construction of these protocols, the encoding and decoding operations, and the relationship between information capacity and quantum resources. In the case of the generalized bipartite protocol, the study is made for arbitrary qudit in dimension \(d\). In the case of the multipartite analysis, systems with multiple senders sharing a GHZ state with a single receiver are considered. Fully generalized multipartite protocols involving higher-dimensional systems are not included in the scope of this thesis.
+
+The computational implementations were developed in Python, primarily using Qiskit and NumPy. The standard and multipartite protocols were implemented using quantum circuits. The generalized qudit protocol was studied not through quantum circuits, but through numerical state-vector calculations. In order to verify the correctness of the encoding and decoding procedures, as well as the orthogonality of the resulting quantum states, ideal simulations were implemented. The generalized bipartite protocol was tested for dimensions \(d=2\) to \(d=6\). The multipartite protocol was tested for systems containing from three to six qubits.
+
+Experimental tests were performed on IBM quantum hardware using the \texttt{ibm\_fez} processor, to complement the ideal simulations. These experiments revolved around the standard two-qubit and the multipartite protocols with three and four qubits. Each possible classical message was measured using 1024 shots, with three experimental repetitions. The results were evaluated based on the success rate of recovering the encoded messages.
+
+Hence, the investigation conducted in this thesis combines theoretical analysis, numerical verification, and experimental testing. Its purpose is to examine the behavior of the selected protocols under ideal conditions and to provide an initial assessment of their implementation on currently available quantum hardware.
+
+\section{Organization of the Thesis}
+
+The work is organized in seven chapters, going from the theoretical foundations of quantum information to the computational and experimental analysis of superdense coding protocols.
+
+Chapter 2 describes the core principles of quantum information required for the following analysis, covering quantum states, quantum gates, measurement, entanglement, and higher-dimensional quantum systems.
+
+Chapter 3 introduces the standard superdense coding protocol, its mathematical formulation, circuit implementation, information capacity, and required quantum resources.
+
+Chapter 4 investigates the generalization of superdense coding to bipartite qudit systems, introducing generalized Bell states, higher-dimensional quantum operations, and the corresponding encoding and decoding procedures.
+
+Chapter 5 extends the discussion to multipartite superdense coding using GHZ states, examining the encoding and decoding procedures involving multiple senders and the scaling of information capacity with the number of participating qubits.
+
+Chapter 6 presents the computational implementations and experimental analysis of the protocols. It includes verification under ideal simulation conditions, an analysis of information capacity and circuit complexity, and experiments performed on IBM quantum hardware.
+
+Finally, Chapter 7 summarizes the main findings, discusses the limitations of the investigation, and identifies possible directions for future work.
