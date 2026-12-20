@@ -7,7 +7,7 @@ The lost source code could not be recovered from the archive. Every Python file 
 Use Python 3.13 in a fresh virtual environment. From a terminal with Git installed, run
 
 ```sh
-git clone https://github.com/Balalanca/generalized-superdense-coding.git
+git clone --branch v1.0.0 https://github.com/Balalanca/generalized-superdense-coding.git
 cd generalized-superdense-coding
 python -m venv .venv
 ```

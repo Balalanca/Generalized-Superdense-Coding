@@ -6,7 +6,8 @@ authors:
   - given-names: Victor
     family-names: Militaru
 repository-code: "https://github.com/Balalanca/generalized-superdense-coding"
-version: 0.1.0
+version: 1.0.0
+date-released: 2026-12-20
 preferred-citation:
   type: thesis
   title: "Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems"
