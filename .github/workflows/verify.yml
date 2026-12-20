@@ -1,0 +1,22 @@
+name: Verify reconstruction
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      QISKIT_PARALLEL: "FALSE"
+      MPLBACKEND: module://matplotlib_inline.backend_inline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python experiments/reproduce.py all
+      - run: python experiments/notebooks.py
+      - run: git diff --exit-code -- thesis results/historical
